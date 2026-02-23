@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 11th Month Anniversary</title>
+    <!-- Importing romantic fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <!-- Importing Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #4a4a4a;
+        }
+
+        /* Main Card Container */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+            position: relative;
+            z-index: 10;
+            margin: 20px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #e84a5f;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #666;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Heart Animation */
+        .heart-container {
+            position: relative;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .heart {
+            font-size: 4rem;
+            color: #e84a5f;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        /* Photo Placeholder (Optional) */
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            background-color: #ffe0e6;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer/Signature */
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #333;
+            margin-top: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.8rem; }
+            .container { padding: 1.5rem; }
+            .heart { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Optional: If you have a photo of you two, name it 'us.jpg' and put it in the same folder, or remove this div -->
+        <div class="photo-frame">
+            <!-- Placeholder text if no image -->
+            <span style="font-size: 3rem;">❤️</span>
+        </div>
+
+        <h1>Happy 11th Month</h1>
+        <h2>My Beautiful Wife</h2>
+
+        <div class="heart-container">
+            <div class="heart">♥</div>
+        </div>
+
+        <p>
+            My Love,
+            <br><br>
+            11 months ago, my life changed forever when I got to call you mine. 
+            Every day with you feels like a gift. Thank you for your laughter, your warmth, and the love you give me.
+            <br><br>
+            Here is to many more months of happiness together!
+        </p>
+
+        <div class="signature">
+            Forever Yours,<br>
+            [Your Name]
+        </div>
+    </div>
+
+    <script>
+        // Function to trigger confetti
+        function startCelebration() {
+            // Standard confetti burst
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4b6e', '#ff9a9e', '#fad0c4', '#ffffff']
+            });
+
+            // Continuous smaller bursts for a "party" feel
+            const duration = 3000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4b6e', '#ffffff']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4b6e', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Run animation when page loads
+        window.onload = startCelebration;
+    </script>
+
+</body>
+</html>
